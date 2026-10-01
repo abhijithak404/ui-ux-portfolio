@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Moon, Sun, Eye } from 'lucide-react';
-import path from 'path';
+import resumePdf from '../Assets/UI-UX-DESIGNER-ABHIJITH-AK.pdf';
 
 export const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -10,9 +10,8 @@ export const Navbar: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-
   useEffect(() => {
-    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    if (localStorage.theme === 'dark') {
       document.documentElement.classList.add('dark');
       setIsDark(true);
     } else {
@@ -42,12 +41,47 @@ export const Navbar: React.FC = () => {
   const navLinks = [
     { name: 'Services', id: 'services' },
     { name: 'About', id: 'about' },
-    // { name: 'Skills', path: '/#skills' },
-    // { name: 'Experience', path: '/#experience' },
     { name: 'Works', id: 'work' },
     { name: 'Projects', id: 'professional-work' },
     { name: 'Contact', id: 'contact' },
   ];
+
+  const scrollToSection = useCallback((id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      const offset = 90; // Navbar height + padding offset
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.scrollY - offset;
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+      return true;
+    }
+    return false;
+  }, []);
+
+  // Handle section scrolling when arriving from inner pages
+  useEffect(() => {
+    if (location.pathname === '/') {
+      const stateTarget = (location.state as { targetId?: string })?.targetId;
+      const hashTarget = location.hash ? location.hash.replace('#', '') : null;
+      const targetId = stateTarget || hashTarget;
+
+      if (targetId) {
+        // Multi-attempt scroll to ensure dynamic DOM content is ready
+        const timer1 = setTimeout(() => scrollToSection(targetId), 50);
+        const timer2 = setTimeout(() => scrollToSection(targetId), 200);
+        const timer3 = setTimeout(() => scrollToSection(targetId), 450);
+
+        return () => {
+          clearTimeout(timer1);
+          clearTimeout(timer2);
+          clearTimeout(timer3);
+        };
+      }
+    }
+  }, [location, scrollToSection]);
 
   const handleNavClick = (id: string) => {
     setIsOpen(false);
@@ -58,20 +92,8 @@ export const Navbar: React.FC = () => {
     }
   };
 
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 100; // Navbar height + padding
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.scrollY - offset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth"
-      });
-    }
-  };
-
   const handleLogoClick = () => {
+    setIsOpen(false);
     if (location.pathname === '/') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -89,7 +111,6 @@ export const Navbar: React.FC = () => {
         <Link
           to="/"
           onClick={handleLogoClick}
-
           className="flex items-center gap-2 text-xl font-display font-bold text-slate-900 dark:text-white"
         >
           <div className="w-8 h-8 bg-slate-900 dark:bg-white rounded-full flex items-center justify-center">
@@ -121,7 +142,7 @@ export const Navbar: React.FC = () => {
             {isDark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <a
-            href="Assets/Abhijith-Ak-Resume.pdf"
+            href={resumePdf}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold hover:opacity-90 transition-opacity"
@@ -162,7 +183,7 @@ export const Navbar: React.FC = () => {
               </button>
             ))}
             <a
-              href="Assets/UI-UX-DESIGNER-ABHIJITH-AK.pdf"
+              href={resumePdf}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 mx-auto inline-flex items-center gap-2 px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full font-bold text-lg"

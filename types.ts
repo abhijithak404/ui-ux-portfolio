@@ -6,6 +6,7 @@ export interface Project {
   description: string;
   thumbnail: string;
   images: string[];
+  bottomImages?: string[];
   technologies: string[];
   link?: string;
   figma?: string;
@@ -21,6 +22,7 @@ export interface JobProject {
   role: string;
   year: string;
   image: string;
+  bottomImages?: string[];
   description: string;
   overview: string;
   deliverables: string[];

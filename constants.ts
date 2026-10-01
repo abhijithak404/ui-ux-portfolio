@@ -25,11 +25,19 @@ import abhilash from './Assets/Abhilash.jpeg';
 import ashiqu from './Assets/Ashiqu.jpeg';
 import abhinand from './Assets/abhinand.jpg';
 
-import samaro_foods from './Assets/samaro-foods.webp';
-import quadleo_website from './Assets/quadleo-website.webp';
-import billerq_lite from './Assets/billerq-lite.webp';
+import samaro_foods from './Assets/samaro-web-ui.png';
+import billerq_lite from './Assets/billerq-lite.png';
 import misk_website from './Assets/misk-website.webp';
-import kfca_awards from './Assets/kfca-awards.webp';
+import kfca_awards from './Assets/kfca-awards.png';
+import work_image from './Assets/work-image.webp';
+import sample_landscape from './Assets/image1.webp';
+
+import quadleo_web_ui from './Assets/quadleo-web-ui.png';
+import kfca_ui_1 from './Assets/kfca-ui-1.png';
+import kfca_ui_2 from './Assets/kfca-ui-2.png';
+import samaro_ui_1 from './Assets/samaro-ui-1.png';
+import samaro_ui_2 from './Assets/samaro-ui-2.png';
+
 
 
 export const SOCIAL_LINKS = {
@@ -113,7 +121,7 @@ export const PROJECTS: Project[] = [
     description: "Gamecore is a concept project focused on designing a modern e-commerce app for gaming products. The goal was to combine a futuristic visual style with an effortless shopping journey for players.",
     thumbnail: gamecoreThumb,
     images: [
-      gamecoreImg1, gamecoreImg2
+      gamecoreThumb, gamecoreImg1, gamecoreImg2
     ],
     technologies: ["Figma", "Photoshop", "Illustrator"],
     figma: "https://www.figma.com/design/xYAbDBHJYt4YAUpDJHVPA3/GameCore?node-id=0-1&t=DT4UVJVfU3DTfXmV-1",
@@ -128,7 +136,7 @@ export const PROJECTS: Project[] = [
     summary: "A seamless courier booking and tracking web experience — designed to make delivery management fast, clear, and effortless.",
     description: "This project focuses on designing a modern and user-friendly courier booking platform that simplifies the process of sending and tracking shipments. The goal was to create a clean, reliable, and easy-to-navigate interface for customers and admins.",
     thumbnail: dopack_thumb,
-    images: [dopack_img1, dopack_img2],
+    images: [dopack_thumb, dopack_img1, dopack_img2],
     technologies: ["Figma", "Photoshop", "Illustrator"],
     figma: "https://www.figma.com/design/0yRClX9rb1satfG7XVLfqA/Courier-Booking?node-id=0-1&p=f&t=xC0yuYnrU2ELAp0q-0",
     behance: "https://www.behance.net/gallery/235973605/Courier-Service-Website-Booking-Tracking-Platform",
@@ -143,7 +151,7 @@ export const PROJECTS: Project[] = [
     description: "Eduspark is an online learning platform that allows students and professionals to explore, purchase, and learn from a wide range of courses. The app supports both free and paid learning, complete with progress tracking and certificate generation.",
     thumbnail: eduspark_thumb,
     images: [
-      eduspark_img1, eduspark_img2
+      eduspark_thumb, eduspark_img1, eduspark_img2
     ],
     technologies: ["Figma", "Photoshop", "Illustrator"],
     figma: "https://www.figma.com/design/Z4Aiv4TVx10JTa6Pp59Vu6/Untitled?node-id=0-1&p=f&t=yJtgFnz8YrSIsVCW-0",
@@ -285,6 +293,10 @@ export const JOB_PROJECTS: JobProject[] = [
     role: "UI/UX Designer & Web Developer",
     year: "",
     image: samaro_foods,
+    bottomImages: [
+      samaro_ui_1,
+      samaro_ui_2
+    ],
     description: "Designed and developed a fully responsive brand website in Figma, HTML, CSS, and JavaScript, prioritizing visual hierarchy, brand consistency, and fast load times.",
     overview: "Samaro Foods is a modern organic food and culinary products brand. The project involved end-to-end UX research, visual design in Figma, and front-end development using responsive HTML, CSS, and JavaScript. The website emphasizes high-conversion product discovery, brand storytelling, and smooth performance across all mobile and desktop devices.",
     deliverables: [
@@ -312,7 +324,11 @@ export const JOB_PROJECTS: JobProject[] = [
     company: "Quadleo Techno Solutions",
     role: "UI/UX Designer & Frontend Developer",
     year: "",
-    image: quadleo_website,
+    image: quadleo_web_ui,
+    bottomImages: [
+      kfca_awards,
+      samaro_foods
+    ],
     description: "Designed and developed the company website, aligning visual design with brand identity and usability standards.",
     overview: "Quadleo Techno Solutions required a refreshed corporate website to showcase its suite of enterprise software solutions, CRM systems, and digital product design services. The project encompassed brand alignment, interactive UI design, and responsive frontend implementation reflecting technical innovation and credibility.",
     deliverables: [
@@ -358,39 +374,39 @@ export const JOB_PROJECTS: JobProject[] = [
       { number: "02", title: "UI Prototyping & Usability Testing", description: "Created high-contrast light and dark mobile UI screens, testing readability in bright outdoor working environments." }
     ],
     solution: "Created an intuitive, high-speed mobile app that reduced billing time per customer by over 60%. Business owners can now generate and send receipts instantly with total visibility over their cash flow.",
-    links: {
-      web: "https://billerq.com",
-      android: "https://play.google.com/store/apps/details?id=com.quadleo.billerqlite"
-    }
+    // links: {
+    //   web: "https://billerq.com",
+    //   android: "https://play.google.com/store/apps/details?id=com.quadleo.billerqlite"
+    // }
   },
-  {
-    id: "jp-9",
-    title: "Misk Website Design & Development",
-    company: "Misk",
-    role: "UI/UX Designer & Web Developer",
-    year: "",
-    image: misk_website,
-    description: "Designed and developed a responsive website, applying consistent visual design and usability principles.",
-    overview: "Misk is a refined lifestyle and curated essentials brand. The project entailed crafting a minimalist, editorial-style responsive website that showcases collections with artistic restraint, luxurious typography, and seamless responsive interactions across screen sizes.",
-    deliverables: [
-      'Responsive Website UI/UX Design',
-      'Frontend Development & Responsive Layouts',
-      'Curated Collection & Gallery Showcase',
-      'Minimalist Design System & Typography Hierarchy',
-      'Subtle Micro-Interactions & Transitions',
-      'Performance & Mobile Optimization'
-    ],
-    challenge: "Achieving an understated luxury aesthetic where whitespace and typography drive the narrative without feeling empty or sparse. Ensuring that large imagery loaded quickly and smoothly on mobile devices without degrading visual fidelity.",
-    approach: "Adopted a refined Scandinavian/editorial aesthetic with bespoke serif headings, fluid grid systems, and subtle motion transitions. Implemented responsive images and clean semantic code for effortless browsing.",
-    approachSteps: [
-      { number: "01", title: "Visual Identity & Concept Exploration", description: "Curated aesthetic typography, color palettes, and editorial layout compositions in Figma." },
-      { number: "02", title: "Development & Motion Design", description: "Built fluid responsive templates with gentle reveal animations and optimized image delivery." }
-    ],
-    solution: "Delivered a visually captivating, responsive brand website that positioned Misk as a premium lifestyle label. The intuitive browsing experience and clean aesthetics resulted in strong brand engagement and positive user feedback.",
-    links: {
-      web: "https://misk.example.com"
-    }
-  },
+  // {
+  //   id: "jp-9",
+  //   title: "Misk Website Design & Development",
+  //   company: "Misk",
+  //   role: "UI/UX Designer & Web Developer",
+  //   year: "",
+  //   image: misk_website,
+  //   description: "Designed and developed a responsive website, applying consistent visual design and usability principles.",
+  //   overview: "Misk is a refined lifestyle and curated essentials brand. The project entailed crafting a minimalist, editorial-style responsive website that showcases collections with artistic restraint, luxurious typography, and seamless responsive interactions across screen sizes.",
+  //   deliverables: [
+  //     'Responsive Website UI/UX Design',
+  //     'Frontend Development & Responsive Layouts',
+  //     'Curated Collection & Gallery Showcase',
+  //     'Minimalist Design System & Typography Hierarchy',
+  //     'Subtle Micro-Interactions & Transitions',
+  //     'Performance & Mobile Optimization'
+  //   ],
+  //   challenge: "Achieving an understated luxury aesthetic where whitespace and typography drive the narrative without feeling empty or sparse. Ensuring that large imagery loaded quickly and smoothly on mobile devices without degrading visual fidelity.",
+  //   approach: "Adopted a refined Scandinavian/editorial aesthetic with bespoke serif headings, fluid grid systems, and subtle motion transitions. Implemented responsive images and clean semantic code for effortless browsing.",
+  //   approachSteps: [
+  //     { number: "01", title: "Visual Identity & Concept Exploration", description: "Curated aesthetic typography, color palettes, and editorial layout compositions in Figma." },
+  //     { number: "02", title: "Development & Motion Design", description: "Built fluid responsive templates with gentle reveal animations and optimized image delivery." }
+  //   ],
+  //   solution: "Delivered a visually captivating, responsive brand website that positioned Misk as a premium lifestyle label. The intuitive browsing experience and clean aesthetics resulted in strong brand engagement and positive user feedback.",
+  //   links: {
+  //     web: "https://misk.example.com"
+  //   }
+  // },
   {
     id: "jp-10",
     title: "49th Kerala Film Critics Awards 2026",
@@ -398,6 +414,10 @@ export const JOB_PROJECTS: JobProject[] = [
     role: "UI/UX Designer & Web Developer",
     year: "2026",
     image: kfca_awards,
+    bottomImages: [
+      kfca_ui_1,
+      kfca_ui_2
+    ],
     description: "Designed and developed the official website for the 49th Kerala Film Critics Awards 2026, delivering an immersive, responsive event platform highlighting award categories, nominees, jury panels, and event schedules.",
     overview: "The 49th Kerala Film Critics Awards 2026 is one of the most prestigious cinema award ceremonies celebrating excellence in Malayalam film. The objective was to design and develop a grand, cinematic, responsive web portal that honored the rich heritage of Kerala cinema while providing attendees, film fraternity members, and fans with event schedules, nominee lists, jury highlights, and media press releases.",
     deliverables: [

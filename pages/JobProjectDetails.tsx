@@ -1,16 +1,27 @@
 import React, { useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { JOB_PROJECTS } from '../constants';
 import { ArrowLeft, Calendar, Briefcase, Building2, Layout, ExternalLink, Globe, Smartphone, ArrowUpRight, Figma } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export const JobProjectDetails: React.FC = () => {
     const { id } = useParams<{ id: string }>();
+    const navigate = useNavigate();
     const project = JOB_PROJECTS.find(p => p.id === id);
 
     useEffect(() => {
         window.scrollTo(0, 0);
     }, [id]);
+
+    const handleBack = () => {
+        if (window.history.state && window.history.state.idx > 0) {
+            navigate(-1);
+        } else if (window.history.length > 1) {
+            navigate(-1);
+        } else {
+            navigate('/#professional-work');
+        }
+    };
 
     if (!project) {
         return (
@@ -28,10 +39,13 @@ export const JobProjectDetails: React.FC = () => {
             <article className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
                 {/* Navigation */}
-                <Link to="/#professional-work" className="inline-flex items-center text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors mb-12 group font-medium">
+                <button
+                    onClick={handleBack}
+                    className="inline-flex items-center text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors mb-12 group font-medium cursor-pointer"
+                >
                     <ArrowLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" />
                     Back to Professional Work
-                </Link>
+                </button>
 
                 {/* Header Content */}
                 <motion.div
@@ -85,18 +99,18 @@ export const JobProjectDetails: React.FC = () => {
                     </div>
                 </motion.div>
 
-                {/* Hero Image */}
+                {/* Top Hero Image */}
                 <motion.div
                     initial={{ opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.8, delay: 0.2 }}
-                    className="rounded-[2.5rem] overflow-hidden shadow-2xl mb-24 aspect-video bg-slate-100 dark:bg-slate-900"
+                    className="w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl mb-20 border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-900"
                 >
-                    <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
+                    <img src={project.image} alt={project.title} className="w-full h-auto object-cover object-center block" />
                 </motion.div>
 
                 {/* Generated Content Structure */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-16 mb-24">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-16 mb-20">
                     <div className="lg:col-span-1">
                         <div className="sticky top-32">
                             <h3 className="text-3xl font-display font-bold text-slate-900 dark:text-white mb-6">Project Overview</h3>
@@ -200,15 +214,37 @@ export const JobProjectDetails: React.FC = () => {
                     </div>
                 </div>
 
+                {/* Bottom Landscape Images (Only for projects with bottomImages) */}
+                {project.bottomImages && project.bottomImages.length > 0 && (
+                    <div className="flex flex-col space-y-12 md:space-y-16 mb-24">
+                        {project.bottomImages.map((img, idx) => (
+                            <motion.div
+                                key={idx}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                                className="w-full rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-900"
+                            >
+                                <img
+                                    src={img}
+                                    alt={`${project.title} - Showcase ${idx + 1}`}
+                                    className="w-full h-auto object-cover object-center block"
+                                />
+                            </motion.div>
+                        ))}
+                    </div>
+                )}
+
                 {/* Footer Navigation */}
                 <div className="border-t border-slate-200 dark:border-slate-800 pt-12">
-                    <Link
-                        to="/"
-                        className="inline-flex items-center gap-3 text-lg font-bold text-slate-900 dark:text-white hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+                    <button
+                        onClick={handleBack}
+                        className="inline-flex items-center gap-3 text-lg font-bold text-slate-900 dark:text-white hover:text-slate-600 dark:hover:text-slate-300 transition-colors cursor-pointer group"
                     >
-                        <ArrowLeft className="w-5 h-5" />
-                        Back to Home
-                    </Link>
+                        <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+                        Back to Professional Work
+                    </button>
                 </div>
 
             </article>
