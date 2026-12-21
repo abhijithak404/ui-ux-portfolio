@@ -4,8 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Abhijith AK" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+    <!-- Light by default everywhere: stops browsers (e.g. Chrome Android, Samsung Internet) auto-darkening the page. -->
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#ffffff" />
     <!--seo-start-->
     <title>Abhijith AK — UI/UX Designer | CRM, Dashboards & Mobile Products</title>
     <meta name="description" content="UI/UX designer with 3+ years of experience and sole designer at Quadleo. Multiple shipped products; largest is BillerQ CRM, used by 100+ users across web and four live mobile apps. Based in Kozhikode, open to roles in South India." />
@@ -49,7 +50,13 @@
 
     <script>
       try {
-        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+        // Light unless the visitor chose dark with the toggle on this site.
+        // New key, so a "dark" saved by the previous version of the site is ignored.
+        if (localStorage.getItem("site-theme") === "dark") {
+          document.documentElement.classList.add("dark");
+          document.querySelector('meta[name="color-scheme"]').setAttribute("content", "dark");
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#020617");
+        }
       } catch (e) {}
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -70,7 +77,8 @@
       };
     </script>
     <style>
-      html { scroll-behavior: smooth; }
+      html { scroll-behavior: smooth; color-scheme: light; }
+      html.dark { color-scheme: dark; }
       body { font-family: "Inter", system-ui, sans-serif; background: #ffffff; color: #0f172a; }
       html.dark body { background: #020617; color: #f1f5f9; }
       h1, h2, h3, h4 { font-family: "Space Grotesk", "Inter", sans-serif; }

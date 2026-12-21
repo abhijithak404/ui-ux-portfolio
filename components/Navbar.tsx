@@ -14,7 +14,7 @@ const NAV = [
 
 const readTheme = () => {
   try {
-    return localStorage.getItem('theme') === 'dark';
+    return localStorage.getItem('site-theme') === 'dark';
   } catch {
     return false;
   }
@@ -36,8 +36,10 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', isDark ? 'dark' : 'only light');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#020617' : '#ffffff');
     try {
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      localStorage.setItem('site-theme', isDark ? 'dark' : 'light');
     } catch {
       /* storage unavailable */
     }
