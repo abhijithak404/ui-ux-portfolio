@@ -1,199 +1,156 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Moon, Sun, Eye } from 'lucide-react';
-import resumePdf from '../Assets/UI-UX-DESIGNER-ABHIJITH-AK.pdf';
+import { Menu, X, Moon, Sun } from 'lucide-react';
+import { PROFILE } from '../content/site';
+import { ResumeButton } from './ui';
+
+const NAV = [
+  { name: 'Work', id: 'work' },
+  { name: 'About', id: 'about' },
+  { name: 'Process', id: 'process' },
+  { name: 'Experience', id: 'experience' },
+  { name: 'Contact', id: 'contact' },
+];
+
+const readTheme = () => {
+  try {
+    return localStorage.getItem('theme') === 'dark';
+  } catch {
+    return false;
+  }
+};
 
 export const Navbar: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [isDark, setIsDark] = useState(readTheme);
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (localStorage.theme === 'dark') {
-      document.documentElement.classList.add('dark');
-      setIsDark(true);
-    } else {
-      document.documentElement.classList.remove('dark');
-      setIsDark(false);
-    }
-
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const toggleTheme = () => {
-    if (isDark) {
-      document.documentElement.classList.remove('dark');
-      localStorage.theme = 'light';
-      setIsDark(false);
-    } else {
-      document.documentElement.classList.add('dark');
-      localStorage.theme = 'dark';
-      setIsDark(true);
-    }
-  };
-
-  const navLinks = [
-    { name: 'Services', id: 'services' },
-    { name: 'About', id: 'about' },
-    { name: 'Works', id: 'work' },
-    { name: 'Projects', id: 'professional-work' },
-    { name: 'Contact', id: 'contact' },
-  ];
-
-  const scrollToSection = useCallback((id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 90; // Navbar height + padding offset
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.scrollY - offset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-      return true;
-    }
-    return false;
-  }, []);
-
-  // Handle section scrolling when arriving from inner pages
   useEffect(() => {
-    if (location.pathname === '/') {
-      const stateTarget = (location.state as { targetId?: string })?.targetId;
-      const hashTarget = location.hash ? location.hash.replace('#', '') : null;
-      const targetId = stateTarget || hashTarget;
-
-      if (targetId) {
-        // Multi-attempt scroll to ensure dynamic DOM content is ready
-        const timer1 = setTimeout(() => scrollToSection(targetId), 50);
-        const timer2 = setTimeout(() => scrollToSection(targetId), 200);
-        const timer3 = setTimeout(() => scrollToSection(targetId), 450);
-
-        return () => {
-          clearTimeout(timer1);
-          clearTimeout(timer2);
-          clearTimeout(timer3);
-        };
-      }
+    document.documentElement.classList.toggle('dark', isDark);
+    try {
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    } catch {
+      /* storage unavailable */
     }
-  }, [location, scrollToSection]);
+  }, [isDark]);
 
-  const handleNavClick = (id: string) => {
-    setIsOpen(false);
-    if (location.pathname === '/') {
-      scrollToSection(id);
-    } else {
-      navigate('/', { state: { targetId: id } });
-    }
+  // Close the mobile menu on Escape and on route change.
+  useEffect(() => setOpen(false), [location.pathname, location.hash]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const goTo = (e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    setOpen(false);
+    navigate({ pathname: '/', hash: `#${id}` });
   };
 
-  const handleLogoClick = () => {
-    setIsOpen(false);
-    if (location.pathname === '/') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
+  const themeLabel = isDark ? 'Switch to light theme' : 'Switch to dark theme';
 
   return (
-    <>
+    <header className="fixed top-0 inset-x-0 z-50 px-3 pt-3 md:pt-4">
       <nav
-        className={`fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 w-[95%] max-w-6xl rounded-full px-6 py-4 flex justify-between items-center ${isScrolled
-          ? 'bg-white/80 dark:bg-dark-950/80 backdrop-blur-lg border border-slate-200 dark:border-slate-800 shadow-xl'
-          : 'bg-transparent backdrop-blur-sm border border-transparent'
-          }`}
+        aria-label="Main"
+        className={`mx-auto max-w-6xl rounded-full px-4 md:px-6 h-16 flex items-center justify-between transition-colors duration-300 border ${
+          scrolled || open
+            ? 'bg-white/90 dark:bg-dark-950/90 backdrop-blur-lg border-slate-200 dark:border-slate-800 shadow-lg'
+            : 'bg-white/60 dark:bg-dark-950/60 backdrop-blur-sm border-transparent'
+        }`}
       >
-        {/* Logo */}
         <Link
           to="/"
-          onClick={handleLogoClick}
-          className="flex items-center gap-2 text-xl font-display font-bold text-slate-900 dark:text-white"
+          onClick={() => location.pathname === '/' && !location.hash && window.scrollTo({ top: 0 })}
+          className="flex items-center gap-2 font-display font-bold text-lg text-slate-900 dark:text-white min-h-[44px]"
+          aria-label={`${PROFILE.name} — home`}
         >
-          <div className="w-8 h-8 bg-slate-900 dark:bg-white rounded-full flex items-center justify-center">
-            <span className="font-bold text-white dark:text-slate-900 text-xs">AJ</span>
-          </div>
-          Abhijith
+          <span className="w-9 h-9 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs flex items-center justify-center" aria-hidden="true">
+            AK
+          </span>
+          <span>Abhijith AK</span>
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center space-x-6 bg-slate-100 dark:bg-slate-900/50 px-8 py-2 rounded-full backdrop-blur-md">
-          {navLinks.map((link) => (
-            <button
-              key={link.name}
-              onClick={() => handleNavClick(link.id)}
-              className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
-            >
-              {link.name}
-            </button>
+        <ul className="hidden lg:flex items-center gap-1">
+          {NAV.map((l) => (
+            <li key={l.id}>
+              <a
+                href={`/#${l.id}`}
+                onClick={(e) => goTo(e, l.id)}
+                className="px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 hover:bg-slate-100 dark:hover:text-white dark:hover:bg-slate-800 transition-colors"
+              >
+                {l.name}
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        {/* Actions */}
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <button
-            onClick={toggleTheme}
-            className="p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-slate-900 dark:text-white cursor-pointer"
-            aria-label="Toggle Theme"
+            type="button"
+            onClick={() => setIsDark((d) => !d)}
+            className="w-11 h-11 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+            aria-label={themeLabel}
+            title={themeLabel}
           >
-            {isDark ? <Sun size={18} /> : <Moon size={18} />}
+            {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
           </button>
-          <a
-            href={resumePdf}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold hover:opacity-90 transition-opacity"
-          >
-            <Eye size={16} />
-            View Resume
-          </a>
-        </div>
-
-        {/* Mobile Menu Button */}
-        <div className="lg:hidden flex items-center gap-3">
+          <ResumeButton
+            source="nav"
+            label="Resume"
+            newTab
+            className="hidden sm:inline-flex px-5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold hover:bg-slate-700 dark:hover:bg-slate-200 transition-colors"
+          />
           <button
-            onClick={toggleTheme}
-            className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white cursor-pointer"
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
           >
-            {isDark ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white cursor-pointer"
-          >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
+            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay */}
-      {isOpen && (
-        <div className="fixed inset-0 z-40 bg-white/95 dark:bg-dark-950/95 backdrop-blur-xl pt-32 px-6 lg:hidden overflow-y-auto">
-          <div className="flex flex-col gap-6 text-center pb-12">
-            {navLinks.map((link) => (
-              <button
-                key={link.name}
-                onClick={() => handleNavClick(link.id)}
-                className="text-3xl font-display font-bold text-slate-900 dark:text-white cursor-pointer"
-              >
-                {link.name}
-              </button>
+      {open && (
+        <div
+          id="mobile-menu"
+          className="lg:hidden mx-auto max-w-6xl mt-2 rounded-3xl bg-white dark:bg-dark-950 border border-slate-200 dark:border-slate-800 shadow-xl p-4"
+        >
+          <ul className="flex flex-col">
+            {NAV.map((l) => (
+              <li key={l.id}>
+                <a
+                  href={`/#${l.id}`}
+                  onClick={(e) => goTo(e, l.id)}
+                  className="block px-4 py-3 rounded-xl text-lg font-display font-semibold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  {l.name}
+                </a>
+              </li>
             ))}
-            <a
-              href={resumePdf}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 mx-auto inline-flex items-center gap-2 px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full font-bold text-lg"
-            >
-              <Eye size={20} />
-              View Resume
-            </a>
-          </div>
+          </ul>
+          <ResumeButton
+            source="mobile-menu"
+            label="View resume"
+            newTab
+            className="mt-3 w-full px-6 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold"
+          />
         </div>
       )}
-    </>
+    </header>
   );
 };

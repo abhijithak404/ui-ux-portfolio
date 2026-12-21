@@ -1,20 +1,27 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Abhijith AK — UI/UX portfolio
 
-# Run and deploy your AI Studio app
+Live: https://abhijithdesign.vercel.app
 
-This contains everything you need to run your app locally.
+## Run
 
-View your app in AI Studio: https://ai.studio/apps/drive/1p0mLaLlxa309UZXnZDu-7EIKXJPOM1Fw
+```
+npm install
+npm run dev      # local dev server
+npm run build    # vite build + per-page HTML, 404 page and sitemap (scripts/postbuild.mjs)
+```
 
-## Run Locally
+## Where to edit
 
-**Prerequisites:**  Node.js
+| What | File |
+| --- | --- |
+| Contact details, availability, proof strip, services, process, skills, experience, testimonials | `content/site.ts` |
+| Projects and case studies (and their **years** — `YEARS` at the top) | `content/work.ts` |
+| Page titles, meta descriptions, share images, URL list, old-URL redirects | `content/routes.json` |
+| Resume PDF (linked from nav, hero, contact) | `public/Abhijith-AK-UI-UX-Designer-Resume.pdf` |
+| Share images (1200×630) | `public/og/` |
 
+Adding a project: add it to `content/work.ts`, then add its path to `content/routes.json`
+(the build fails if you forget) and an image in `public/og/`.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Old hash links (`/#/project/...`, `/#/professional-work/...`) are redirected in `index.tsx`;
+old non-hash paths are redirected in `vercel.json`.

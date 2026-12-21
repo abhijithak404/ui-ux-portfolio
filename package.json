@@ -1,11 +1,11 @@
 {
-  "name": "alex-morgan---ux/ui-portfolio",
+  "name": "abhijith-ak-portfolio",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/postbuild.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

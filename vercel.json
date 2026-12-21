@@ -1,0 +1,92 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'Static site: nothing to install'",
+  "buildCommand": "echo 'Static site: no build step'",
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/project/fintech-dashboard",
+      "destination": "/concepts/gamecore",
+      "permanent": true
+    },
+    {
+      "source": "/project/travel-app",
+      "destination": "/concepts/dopack",
+      "permanent": true
+    },
+    {
+      "source": "/project/eco-commerce",
+      "destination": "/concepts/eduspark",
+      "permanent": true
+    },
+    {
+      "source": "/professional-work",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/professional-work/jp-1",
+      "destination": "/work/billerq-crm",
+      "permanent": true
+    },
+    {
+      "source": "/professional-work/jp-2",
+      "destination": "/work/2nd-vahan",
+      "permanent": true
+    },
+    {
+      "source": "/professional-work/jp-3",
+      "destination": "/work/essar-healthcare-hr",
+      "permanent": true
+    },
+    {
+      "source": "/professional-work/jp-4",
+      "destination": "/work/rks-waste-management",
+      "permanent": true
+    },
+    {
+      "source": "/professional-work/jp-5",
+      "destination": "/work/billerq-crm",
+      "permanent": true
+    },
+    {
+      "source": "/professional-work/jp-6",
+      "destination": "/work/samaro-foods",
+      "permanent": true
+    },
+    {
+      "source": "/professional-work/jp-7",
+      "destination": "/work/quadleo-website",
+      "permanent": true
+    },
+    {
+      "source": "/professional-work/jp-8",
+      "destination": "/work/billerq-crm",
+      "permanent": true
+    },
+    {
+      "source": "/professional-work/jp-10",
+      "destination": "/work/kfca-awards-2026",
+      "permanent": true
+    },
+    {
+      "source": "/concepts",
+      "destination": "/#concepts",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(images|og)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ]
+}

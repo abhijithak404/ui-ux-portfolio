@@ -1,0 +1,104 @@
+{
+  "site": "https://abhijithdesign.vercel.app",
+  "routes": [
+    {
+      "path": "/",
+      "title": "Abhijith AK — UI/UX Designer | CRM, Dashboards & Mobile Products",
+      "description": "UI/UX designer with 3+ years of experience and sole designer at Quadleo. Multiple shipped products; largest is BillerQ CRM, used by 100+ users across web and four live mobile apps. Based in Kozhikode, open to roles in South India.",
+      "image": "/og/home.jpg",
+      "priority": "1.0"
+    },
+    {
+      "path": "/work",
+      "title": "All work — Abhijith AK, UI/UX Designer",
+      "description": "Every shipped product and concept project by Abhijith AK: BillerQ CRM, ESSAR Healthcare HR, RKS Waste Management, 2nd Vahan, websites and self-initiated concepts.",
+      "image": "/og/home.jpg",
+      "priority": "0.8"
+    },
+    {
+      "path": "/work/billerq-crm",
+      "title": "BillerQ CRM case study — Abhijith AK, UI/UX Designer",
+      "description": "BillerQ is a multi-industry service CRM with a dashboard per industry and four live mobile apps, used by 100+ users. Case study by its sole UI/UX designer, Abhijith AK.",
+      "image": "/og/billerq-crm.jpg",
+      "priority": "0.9"
+    },
+    {
+      "path": "/work/essar-healthcare-hr",
+      "title": "ESSAR Healthcare HR case study — Abhijith AK, UI/UX Designer",
+      "description": "Live recruitment, attendance and timesheet platform for an Irish healthcare staffing agency — admin web app, professionals' mobile app and the essarhealthcare.ie website, by Abhijith AK.",
+      "image": "/og/essar-healthcare-hr.jpg",
+      "priority": "0.8"
+    },
+    {
+      "path": "/work/rks-waste-management",
+      "title": "RKS Waste Management case study — Abhijith AK, UI/UX Designer",
+      "description": "Four connected apps — admin web, customer, agent and driver — for a waste-collection service, designed by Abhijith AK.",
+      "image": "/og/rks-waste-management.jpg",
+      "priority": "0.8"
+    },
+    {
+      "path": "/work/2nd-vahan",
+      "title": "2nd Vahan used-vehicle platform case study — Abhijith AK, UI/UX Designer",
+      "description": "Admin web app, staff and customer mobile apps for the 2nd Vahan used-vehicle platform, plus the 2ndvahan.com website — designed and developed by Abhijith AK.",
+      "image": "/og/2nd-vahan.jpg",
+      "priority": "0.8"
+    },
+    {
+      "path": "/work/samaro-foods",
+      "title": "Samaro Foods website — Abhijith AK, UI/UX Designer",
+      "description": "Responsive brand website for Samaro Foods, designed in Figma and built in HTML, CSS and JavaScript by Abhijith AK.",
+      "image": "/og/samaro-foods.jpg",
+      "priority": "0.7"
+    },
+    {
+      "path": "/work/quadleo-website",
+      "title": "Quadleo company website — Abhijith AK, UI/UX Designer",
+      "description": "Company website for Quadleo Techno Solutions, designed and built by Abhijith AK.",
+      "image": "/og/quadleo-website.jpg",
+      "priority": "0.6"
+    },
+    {
+      "path": "/work/kfca-awards-2026",
+      "title": "Kerala Film Critics Association Awards 2026 website — Abhijith AK",
+      "description": "Official website for the 49th Kerala Film Critics Association Awards 2026, designed and built by Abhijith AK.",
+      "image": "/og/kfca-awards-2026.jpg",
+      "priority": "0.7"
+    },
+    {
+      "path": "/concepts/gamecore",
+      "title": "GameCore concept — gaming e-commerce app | Abhijith AK",
+      "description": "Self-initiated concept: a mobile shopping app for gaming gear, designed in Figma by Abhijith AK.",
+      "image": "/og/gamecore.jpg",
+      "priority": "0.5"
+    },
+    {
+      "path": "/concepts/dopack",
+      "title": "DoPack concept — courier booking & tracking website | Abhijith AK",
+      "description": "Self-initiated concept: a responsive courier website with rate calculator, step-by-step booking and shipment tracking, designed by Abhijith AK.",
+      "image": "/og/dopack.jpg",
+      "priority": "0.5"
+    },
+    {
+      "path": "/concepts/eduspark",
+      "title": "EduSpark concept — online learning app | Abhijith AK",
+      "description": "Self-initiated concept: a course discovery and learning app with progress tracking and certificates, designed by Abhijith AK.",
+      "image": "/og/eduspark.jpg",
+      "priority": "0.5"
+    }
+  ],
+  "legacy": {
+    "/project/fintech-dashboard": "/concepts/gamecore",
+    "/project/travel-app": "/concepts/dopack",
+    "/project/eco-commerce": "/concepts/eduspark",
+    "/professional-work": "/work",
+    "/professional-work/jp-1": "/work/billerq-crm",
+    "/professional-work/jp-2": "/work/2nd-vahan",
+    "/professional-work/jp-3": "/work/essar-healthcare-hr",
+    "/professional-work/jp-4": "/work/rks-waste-management",
+    "/professional-work/jp-5": "/work/billerq-crm",
+    "/professional-work/jp-6": "/work/samaro-foods",
+    "/professional-work/jp-7": "/work/quadleo-website",
+    "/professional-work/jp-8": "/work/billerq-crm",
+    "/professional-work/jp-10": "/work/kfca-awards-2026"
+  }
+}

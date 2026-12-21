@@ -1,18 +1,57 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Abhijith AK" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+    <!--seo-start-->
+    <title>Abhijith AK — UI/UX Designer | CRM, Dashboards & Mobile Products</title>
+    <meta name="description" content="UI/UX designer with 3+ years of experience and sole designer at Quadleo. Multiple shipped products; largest is BillerQ CRM, used by 100+ users across web and four live mobile apps. Based in Kozhikode, open to roles in South India." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://abhijithdesign.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Abhijith AK — UI/UX Designer" />
+    <meta property="og:title" content="Abhijith AK — UI/UX Designer | CRM, Dashboards & Mobile Products" />
+    <meta property="og:description" content="UI/UX designer with 3+ years of experience and sole designer at Quadleo. Multiple shipped products; largest is BillerQ CRM, used by 100+ users across web and four live mobile apps. Based in Kozhikode, open to roles in South India." />
+    <meta property="og:url" content="https://abhijithdesign.vercel.app/" />
+    <meta property="og:image" content="https://abhijithdesign.vercel.app/og/home.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Abhijith AK — UI/UX Designer | CRM, Dashboards & Mobile Products" />
+    <meta name="twitter:description" content="UI/UX designer with 3+ years of experience and sole designer at Quadleo. Multiple shipped products; largest is BillerQ CRM, used by 100+ users across web and four live mobile apps. Based in Kozhikode, open to roles in South India." />
+    <meta name="twitter:image" content="https://abhijithdesign.vercel.app/og/home.jpg" />
+    <!--seo-end-->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Abhijith AK",
+        "jobTitle": "UI/UX Designer",
+        "url": "https://abhijithdesign.vercel.app/",
+        "image": "https://abhijithdesign.vercel.app/abhijith-ak-portrait.webp",
+        "worksFor": { "@type": "Organization", "name": "Quadleo Techno Solutions" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Kozhikode", "addressRegion": "Kerala", "addressCountry": "IN" },
+        "sameAs": ["https://www.linkedin.com/in/abhijithak/", "https://www.behance.net/AbhijithAk"]
+      }
+    </script>
+
+    <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png" />
+    <link rel="preload" as="image" href="/abhijith-ak-portrait.webp" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
     />
-    <meta name="author" content="Abhijith" />
-    <meta name="description" content="UI UX Designer" />
-    <meta name="keywords" content="portfolio, personal" />
 
-    <title>Abhijith AK | UI/UX Designer</title>
-    <link rel="icon" href="Assets/favicon.png" sizes="32x32" />
-
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -20,126 +59,40 @@
         theme: {
           extend: {
             fontFamily: {
-              sans: ["Inter", "sans-serif"],
-              display: ["Space Grotesk", "sans-serif"],
+              sans: ["Inter", "system-ui", "sans-serif"],
+              display: ["Space Grotesk", "Inter", "sans-serif"],
             },
             colors: {
-              primary: {
-                50: "#f0f9ff",
-                100: "#e0f2fe",
-                500: "#0ea5e9",
-                600: "#0284c7",
-                900: "#0c4a6e",
-              },
-              dark: {
-                800: "#1e293b",
-                900: "#0f172a",
-                950: "#020617",
-              },
-            },
-            animation: {
-              blob: "blob 7s infinite",
-              "fade-in": "fadeIn 0.5s ease-out forwards",
-              "slide-up": "slideUp 0.5s ease-out forwards",
-              marquee: "marquee 30s linear infinite",
-            },
-            keyframes: {
-              blob: {
-                "0%": { transform: "translate(0px, 0px) scale(1)" },
-                "33%": { transform: "translate(30px, -50px) scale(1.1)" },
-                "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
-                "100%": { transform: "translate(0px, 0px) scale(1)" },
-              },
-              fadeIn: {
-                "0%": { opacity: "0" },
-                "100%": { opacity: "1" },
-              },
-              slideUp: {
-                "0%": { opacity: "0", transform: "translateY(20px)" },
-                "100%": { opacity: "1", transform: "translateY(0)" },
-              },
-              marquee: {
-                "0%": { transform: "translateX(0%)" },
-                "100%": { transform: "translateX(-100%)" },
-              },
+              dark: { 800: "#1e293b", 900: "#0f172a", 950: "#020617" },
             },
           },
         },
       };
     </script>
-    <script>
-      if (localStorage.theme === "dark") {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-    </script>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
     <style>
-      body {
-        font-family: "Inter", sans-serif;
-      }
-      h1,
-      h2,
-      h3,
-      h4,
-      h5,
-      h6 {
-        font-family: "Space Grotesk", sans-serif;
-      }
-      .glass-nav {
-        background: rgba(255, 255, 255, 0.7);
-        backdrop-filter: blur(10px);
-      }
-      .dark .glass-nav {
-        background: rgba(15, 23, 42, 0.7);
-      }
-      /* Custom scrollbar */
-      ::-webkit-scrollbar {
-        width: 10px;
-      }
-      ::-webkit-scrollbar-track {
-        background: transparent;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #cbd5e1;
-        border-radius: 5px;
-      }
-      .dark ::-webkit-scrollbar-thumb {
-        background: #334155;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #94a3b8;
-      }
-      .scrollbar-hide::-webkit-scrollbar {
-        display: none;
-      }
-      .scrollbar-hide {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
+      html { scroll-behavior: smooth; }
+      body { font-family: "Inter", system-ui, sans-serif; background: #ffffff; color: #0f172a; }
+      html.dark body { background: #020617; color: #f1f5f9; }
+      h1, h2, h3, h4 { font-family: "Space Grotesk", "Inter", sans-serif; }
+      /* Keep headings clear of the fixed navigation when jumping to a section. */
+      [id] { scroll-margin-top: 96px; }
+      :focus-visible { outline: 3px solid #0ea5e9; outline-offset: 3px; border-radius: 6px; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
       }
     </style>
-    <script type="importmap">
-      {
-        "imports": {
-          "react": "https://aistudiocdn.com/react@^19.2.1",
-          "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
-          "react/": "https://aistudiocdn.com/react@^19.2.1/",
-          "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.25",
-          "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.10.1",
-          "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0"
-        }
-      }
-    </script>
-    <link rel="stylesheet" href="/index.css" />
   </head>
-  <body
-    class="bg-slate-50 text-slate-900 dark:bg-dark-950 dark:text-slate-100 transition-colors duration-300 overflow-x-hidden w-full relative"
-  >
+  <body>
     <div id="root"></div>
+    <noscript>
+      <p style="padding:24px;font-family:sans-serif">
+        Abhijith AK — UI/UX Designer, Kozhikode, Kerala. Email abhijithak3@gmail.com ·
+        <a href="/Abhijith-AK-UI-UX-Designer-Resume.pdf">Download resume</a>
+      </p>
+    </noscript>
     <script type="module" src="/index.tsx"></script>
+    <!-- Vercel Web Analytics: enable it in the Vercel project dashboard for this to report. -->
+    <script defer src="/_vercel/insights/script.js"></script>
   </body>
 </html>
